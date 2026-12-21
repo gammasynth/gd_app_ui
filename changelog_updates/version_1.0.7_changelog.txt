@@ -1,0 +1,7 @@
+---
+
+version 1.0.7 alpha
+dec-20-2026-6:1pm-(2s)-cst
+
+removed app.app_starting.connect(app_ui_starting) in app_ui._initialized method
+removed app.pre_load.connect(start_loading_screen) in app_ui._initialized method

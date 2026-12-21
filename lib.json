@@ -2,7 +2,7 @@
     "lib": {
         "name": "gd_app",
         "type": "godot",
-        "version": "1.0.4",
+        "version": "1.0.7",
         "date_created": "jan-29-2025",
         "source": "https://github.com/gammasynth/gd_app",
         "origin": "https://github.com/gammasynth/gd_app/archive/refs/heads/main.zip",
@@ -17,7 +17,7 @@
         "add_to_user_environment_path": false,
         "add_to_global_environment_path": false,
         "post_install_executable_path": "",
-        "build": "release",
-        "latest_update": "feb-23-2026-6pm-51-0s-cst"
+        "build": "alpha",
+        "latest_update": "dec-20-2026-6:1pm-(2s)-cst"
     }
 }

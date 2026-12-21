@@ -1,5 +1,21 @@
 gd_app_ui | version changelog
-___
+___---
+
+version 1.0.7 alpha
+dec-20-2026-6:1pm-(2s)-cst
+
+removed app.app_starting.connect(app_ui_starting) in app_ui._initialized method
+removed app.pre_load.connect(start_loading_screen) in app_ui._initialized method
+---
+
+version 1.0.6 alpha
+dec-20-2026-5:58pm-(7s)-cst
+
+test fix for changelogs
+---
+
+version 1.0.5 alpha
+
 ---
 
 version 1.0.4 release

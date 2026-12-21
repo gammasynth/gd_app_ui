@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AppResource" format=3 uid="uid://dtrvnjinc6m43"]
+
+[ext_resource type="Script" uid="uid://clvu1th6yt1qg" path="res://lib/g_libs/g_tools/class/resource/app_resource.gd" id="1_yjoa8"]
+
+[resource]
+script = ExtResource("1_yjoa8")
+local_project_root = "res://lib/gd_app_ui"
+project_root = ""
+godot_project_root = ""
+project_name = "gd_app_ui"
+current_version = "1.0.7"
+new_version = "1.0.7"
+dependencies = Array[String](["g_libs", "gd_app"])
+project_type = 1
+started_project = true
+local_json_info = "res://lib/gd_app_ui/lib.json"
+json_info = ""
+local_updates_info_file_path = "res://lib/gd_app_ui/changelog_updates"
+local_changelog = "res://lib/gd_app_ui/changelog.txt"
+versions_manifest = "C:/github/gamma_work/software/versions_manifest.json"

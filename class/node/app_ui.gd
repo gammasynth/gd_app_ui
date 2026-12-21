@@ -95,8 +95,8 @@ func _initialized() -> void:
 	ui = self
 	if App.ui != self: App.ui = self
 	
-	app.app_starting.connect(app_ui_starting)
-	app.pre_load.connect(start_loading_screen)
+	#app.app_starting.connect(app_ui_starting)
+	#app.pre_load.connect(start_loading_screen)
 	_app_ui_initialized()
 
 func _app_ui_initialized() -> void: pass
