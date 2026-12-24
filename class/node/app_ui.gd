@@ -38,7 +38,7 @@ const BASE_WINDOW_SIZE := Vector2(1152, 648)
 
 @export var window_minimum_size := Vector2(0,0)
 @export var fixed_window_size := Vector2(0,0)
-
+@export var force_shrink_window:bool=false
 
 var loading_screen : ModularLoadingScreen
 @export var loading_screen_ui_path: String = "res://lib/gd_app_ui/scene/prefab/ui/modular_ui/generic_modular_ui/modular_loading_screen.tscn"
@@ -147,9 +147,12 @@ func setup_window() -> void:
 	get_tree().get_root().set_transparent_background(true)
 	get_window().set_wrap_controls(true)
 	
-	get_window().size = Vector2i(fixed_window_size)
-	
-	refresh_window()
+	var new_size:Vector2i = Vector2i(get_window().size)
+	if Vector2i(fixed_window_size) != Vector2i.ZERO: new_size = Vector2i(fixed_window_size)
+	if new_size < Vector2i(window_minimum_size) or force_shrink_window: 
+		new_size = Vector2i(window_minimum_size)
+		get_window().size = Vector2i(fixed_window_size)
+	refresh_window(new_size)
 
 
 

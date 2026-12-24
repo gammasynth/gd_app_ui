@@ -1,6 +1,12 @@
 gd_app_ui | version changelog
 ___---
 
+version 1.0.10 alpha
+dec-24-2026-3:36pm-(18s)-cst
+
+added force_shrink_window bool option to app_ui
+---
+
 version 1.0.9 alpha
 dec-24-2026-1:46pm-(58s)-cst
 
