@@ -1,6 +1,21 @@
 gd_app_ui | version changelog
 ___---
 
+version 1.0.9 alpha
+dec-24-2026-1:46pm-(58s)-cst
+
+implemented splash screen fadeout in AppUI
+- implemented fade_splash_time in app_ui.gd
+---
+
+version 1.0.8 alpha
+dec-24-2026-1:28pm-(36s)-cst
+
+added splash image capability to ModularCutscene
+	- implemented minimum_time to modular_cutscene.gd
+	- implemented TextureRect to ModularCutscene
+---
+
 version 1.0.7 alpha
 dec-20-2026-6:1pm-(2s)-cst
 

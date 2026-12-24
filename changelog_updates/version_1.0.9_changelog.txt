@@ -1,0 +1,7 @@
+---
+
+version 1.0.9 alpha
+dec-24-2026-1:46pm-(58s)-cst
+
+implemented splash screen fadeout in AppUI
+- implemented fade_splash_time in app_ui.gd

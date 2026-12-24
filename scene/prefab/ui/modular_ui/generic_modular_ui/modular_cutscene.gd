@@ -30,6 +30,9 @@ class_name ModularCutscene
 
 signal finished
 
+@export var is_image:bool=false
+@export var default_minimum_time:float=2.0
+@export var minimum_time:float=0.0
 @export var play_on_ready:bool = true
 
 @export var skippable:bool = true
@@ -44,18 +47,20 @@ signal finished
 @export var finish_on_audio: bool = false
 
 #@onready var modular_background: ModularBackground = $modular_background
+@onready var tex:TextureRect = $TextureRect
 @onready var video: VideoStreamPlayer = $VideoStreamPlayer
 
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 
-
+var playtime: float = 0.0
 var done: bool = false
 var started: bool = false
-
-
+var playing: bool = false
 
 func _ready_up() -> Error:
 	if play_on_ready: try_play()
+	#default_minimum_time = 2.0
+	if minimum_time == 0.0: minimum_time = default_minimum_time
 	return OK
 
 
@@ -71,12 +76,16 @@ func try_play():
 	if not audio.stream: check_audio_stream()
 	
 	if not video.stream: check_stream()
-	if not video.stream and not audio.stream: 
+	if not video.stream and not audio.stream and not tex.texture: 
 		finish_cutscene()
 		return
 	
 	started = true
-	
+	if not video.stream and not audio.stream:
+		await get_tree().create_timer(minimum_time).timeout
+		finish_cutscene()
+		return
+	playing = true
 	video.play()
 	audio.play()
 
@@ -96,9 +105,10 @@ func check_audio_stream():
 	if audio_stream is AudioStream: 
 		audio.stream = audio_stream; return
 
+func _process(delta: float) -> void: if playing: playtime += delta
 
 func _input(event: InputEvent) -> void:
-	if skippable and not done:
+	if skippable and not done and playtime >= minimum_time:
 		if event is InputEventMouseButton and event.pressed: 
 			finish_cutscene()
 			return
@@ -108,6 +118,7 @@ func _input(event: InputEvent) -> void:
 
 func finish_cutscene() -> void:
 	if done: return
+	playing = false
 	done = true
 	video.stop()
 	audio.stop()
@@ -115,7 +126,6 @@ func finish_cutscene() -> void:
 
 func _on_video_stream_player_finished() -> void:
 	finish_cutscene()
-
 
 func _on_audio_stream_player_finished() -> void:
 	if finish_on_audio: finish_cutscene()

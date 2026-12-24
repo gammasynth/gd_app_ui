@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3dvopc5o8bhy"]
+[gd_scene format=3 uid="uid://b3dvopc5o8bhy"]
 
 [ext_resource type="Script" uid="uid://bmoe6pnenv6tb" path="res://lib/gd_app_ui/scene/prefab/ui/modular_ui/generic_modular_ui/modular_cutscene.gd" id="1_45nys"]
 [ext_resource type="Material" uid="uid://b6d7xegs7usy6" path="res://lib/gd_app_ui/resource/material/shader_material/canvas_item_shader_material/op/color_replace.material" id="3_2ynqs"]
 
-[node name="modular_cutscene" type="Control"]
+[node name="modular_cutscene" type="Control" unique_id=2042961657]
 material = ExtResource("3_2ynqs")
 layout_mode = 3
 anchors_preset = 15
@@ -13,7 +13,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_45nys")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=108696323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1309843096]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 expand = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1868741245]
 
 [connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

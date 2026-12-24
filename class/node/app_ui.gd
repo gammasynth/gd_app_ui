@@ -49,12 +49,16 @@ var cutscene : ModularCutscene :
 		if c:
 			cutscene.finished.connect(cutscene_ended)
 
+@export var splash_screen_path: String = ""
 @export var splash_video_path: String = ""
 @export var splash_audio_path: String = ""
 @export var splash_audio_bus: StringName = "Master"
+@export var fade_splash_time:float = 0.0
 
-var splash_screen : ModularCutscene
-
+var splash_screen : ModularCutscene:
+	set(c):
+		cutscene = c
+		splash_screen = c
 
 @export var current_scene : Node = null
 @export var requested_next_scene : Node = null
@@ -106,19 +110,20 @@ func app_ui_starting() -> void:
 	app.ui_subduing = true
 	setup_window()
 	
-	#splash_screen.play_on_ready = false
-	#splash_screen.finish_on_audio = true
-	
-	#await Make.child(splash_screen, self)
-	#
-	#if not splash_screen.video.stream:
-		#splash_screen.stream_path = splash_video_path
-	#
-	#if not splash_screen.audio.stream:
-		#splash_screen.audio_stream_path = splash_audio_path
-	#
-	#splashing = true
-	#splash_screen.start()
+	if not splash_screen_path.is_empty() or not splash_video_path.is_empty() or not splash_audio_path.is_empty():
+		if not splash_screen_path.is_empty(): splash_screen = load(splash_screen_path).instantiate()
+		else: splash_screen = load("res://lib/gd_app_ui/scene/prefab/ui/modular_ui/generic_modular_ui/modular_cutscene.tscn").instantiate()
+		
+		splash_screen.play_on_ready = false
+		splash_screen.finish_on_audio = true
+
+		await Make.child(splash_screen, self)
+		
+		if not splash_screen.video.stream: splash_screen.stream_path = splash_video_path
+		if not splash_screen.audio.stream: splash_screen.audio_stream_path = splash_audio_path
+		
+		splashing = true
+		splash_screen.start()
 	
 	if splashing: 
 		await splashed
@@ -163,11 +168,19 @@ func start_loading_screen() -> Error:
 
 
 func cutscene_ended() -> void:
-	if cutscene: cutscene.queue_free()
+	if splash_screen: 
+		splash_screen.mouse_filter = Control.MOUSE_FILTER_PASS
+		if fade_splash_time > 0.0: splash_fadeout()
+		else: splash_screen.queue_free()
 	if splashing:
 		splashing = false
 		splashed.emit()
 
+func splash_fadeout() -> void:
+	get_tree().create_tween().tween_property(splash_screen, "modulate", Color(1.0,1.0,1.0,0.0), fade_splash_time)
+	await get_tree().create_timer(fade_splash_time).timeout
+	splash_screen.queue_free()
+	splash_screen = null
 
 
 

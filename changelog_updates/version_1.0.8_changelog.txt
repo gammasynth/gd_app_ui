@@ -1,0 +1,8 @@
+---
+
+version 1.0.8 alpha
+dec-24-2026-1:28pm-(36s)-cst
+
+added splash image capability to ModularCutscene
+	- implemented minimum_time to modular_cutscene.gd
+	- implemented TextureRect to ModularCutscene
